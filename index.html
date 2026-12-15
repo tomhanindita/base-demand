@@ -20,6 +20,9 @@
             --pdam-primary: #0b5ed7;
             --pdam-dark: #082f49;
             --pdam-gradient: linear-gradient(135deg, #082f49 0%, #0b5ed7 100%);
+            --pvc-color: #3b82f6;
+            --acp-color: #6b7280;
+            --hdp-color: #10b981;
         }
 
         body {
@@ -63,12 +66,132 @@
             border-radius: 0.75rem;
         }
 
+        /* Badge jenis pipa */
+        .pipe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pipe-badge-pvc {
+            background: rgba(59, 130, 246, 0.15);
+            color: #1d4ed8;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .pipe-badge-acp {
+            background: rgba(107, 114, 128, 0.15);
+            color: #374151;
+            border: 1px solid rgba(107, 114, 128, 0.3);
+        }
+
+        .pipe-badge-hdp {
+            background: rgba(16, 185, 129, 0.15);
+            color: #065f46;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pipe-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .pipe-dot-pvc {
+            background: var(--pvc-color);
+        }
+
+        .pipe-dot-acp {
+            background: var(--acp-color);
+        }
+
+        .pipe-dot-hdp {
+            background: var(--hdp-color);
+        }
+
+        /* Tabel spesifikasi pipa */
+        .spec-table th {
+            background: #f8fafc;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .spec-table td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        .diameter-chip {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 2px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Section header */
+        .section-title {
+            position: relative;
+            padding-left: 14px;
+            border-left: 4px solid var(--pdam-primary);
+        }
+
+        /* Headloss result card */
+        .hl-result-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 0.875rem;
+        }
+
+        .hl-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--pdam-dark);
+        }
+
+        .hl-unit {
+            font-size: 0.9rem;
+            color: #0369a1;
+            font-weight: 600;
+        }
+
+        /* Formula box */
+        .formula-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 12px 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #0f172a;
+        }
+
+        .info-callout {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            border-radius: 0.5rem;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            color: #78350f;
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- Toast Notifikasi Bootstrap (Pengganti alert) -->
+    <!-- Toast Notifikasi Bootstrap -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
         <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow" role="alert"
             aria-live="assertive" aria-atomic="true">
@@ -107,7 +230,7 @@
     <!-- Konten Utama -->
     <main class="container-xl py-4 py-md-5">
 
-        <!-- KALKULATOR CEPAT REAL-TIME -->
+        <!-- BAGIAN 1: KALKULATOR CEPAT -->
         <section class="row g-4 mb-5 align-items-stretch">
             <!-- Form Input -->
             <div class="col-lg-7">
@@ -223,7 +346,6 @@
                                     <i class="bi bi-lightning-charge-fill text-danger me-1"></i>
                                     HASIL REAL-TIME
                                 </span>
-
                             </div>
 
                             <!-- Angka Utama Base Demand (LPS) -->
@@ -239,7 +361,7 @@
                                 </div>
                             </div>
 
-                            <!-- Konversi Satuan Debit Lengkap (4 Kolom) -->
+                            <!-- Konversi Satuan Debit Lengkap -->
                             <div class="row g-2 mb-3">
                                 <div class="col-6 col-md-3">
                                     <div class="result-subbox p-2 p-sm-3 h-100 text-center">
@@ -295,6 +417,280 @@
             </div>
         </section>
 
+        <!-- BAGIAN 2: DATABASE SPESIFIKASI PIPA PDAM -->
+        <section class="mb-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="bg-primary bg-opacity-10 rounded-3 p-2">
+                    <i class="bi bi-pipe-fill text-primary fs-4"></i>
+                </div>
+                <div>
+                    <h2 class="h5 fw-bold mb-0 section-title">Database Spesifikasi Pipa PDAM Indonesia</h2>
+                    <p class="text-muted small mb-0">Referensi koefisien Hazen-Williams (C) dan diameter standar untuk
+                        input EPANET</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover spec-table mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th style="width: 180px;">Jenis Pipa</th>
+                                    <th style="width: 100px;">Koefisien C</th>
+                                    <th>Keterangan</th>
+                                    <th>Diameter Standar (mm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="pipe-badge pipe-badge-pvc">
+                                            <span class="pipe-dot pipe-dot-pvc"></span>
+                                            PVC
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-primary">150</td>
+                                    <td class="small text-muted">
+                                        <strong>Polyvinyl Chloride</strong><br>
+                                        Pipa plastik untuk distribusi primer & sekunder. Permukaan halus, tahan korosi.
+                                    </td>
+                                    <td>
+                                        <span class="diameter-chip">20</span>
+                                        <span class="diameter-chip">25</span>
+                                        <span class="diameter-chip">32</span>
+                                        <span class="diameter-chip">40</span>
+                                        <span class="diameter-chip">50</span>
+                                        <span class="diameter-chip">63</span>
+                                        <span class="diameter-chip">75</span>
+                                        <span class="diameter-chip">90</span>
+                                        <span class="diameter-chip">110</span>
+                                        <span class="diameter-chip">160</span>
+                                        <span class="diameter-chip">200</span>
+                                        <span class="diameter-chip">250</span>
+                                        <span class="diameter-chip">315</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="pipe-badge pipe-badge-acp">
+                                            <span class="pipe-dot pipe-dot-acp"></span>
+                                            ACP
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-secondary">140</td>
+                                    <td class="small text-muted">
+                                        <strong>Asbestos Cement Pipe</strong><br>
+                                        Pipa semen asbes untuk transmisi utama. Kekakuan tinggi, namun mulai
+                                        ditinggalkan.
+                                    </td>
+                                    <td>
+                                        <span class="diameter-chip">100</span>
+                                        <span class="diameter-chip">150</span>
+                                        <span class="diameter-chip">200</span>
+                                        <span class="diameter-chip">250</span>
+                                        <span class="diameter-chip">300</span>
+                                        <span class="diameter-chip">400</span>
+                                        <span class="diameter-chip">500</span>
+                                        <span class="diameter-chip">600</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="pipe-badge pipe-badge-hdp">
+                                            <span class="pipe-dot pipe-dot-hdp"></span>
+                                            HDP / HDPE
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-success">150</td>
+                                    <td class="small text-muted">
+                                        <strong>High Density Polyethylene</strong><br>
+                                        Pipa plastik HDPE untuk distribusi & transmisi. Fleksibel, tahan lama, mudah
+                                        disambung.
+                                    </td>
+                                    <td>
+                                        <span class="diameter-chip">20</span>
+                                        <span class="diameter-chip">25</span>
+                                        <span class="diameter-chip">32</span>
+                                        <span class="diameter-chip">40</span>
+                                        <span class="diameter-chip">50</span>
+                                        <span class="diameter-chip">63</span>
+                                        <span class="diameter-chip">75</span>
+                                        <span class="diameter-chip">90</span>
+                                        <span class="diameter-chip">110</span>
+                                        <span class="diameter-chip">160</span>
+                                        <span class="diameter-chip">200</span>
+                                        <span class="diameter-chip">250</span>
+                                        <span class="diameter-chip">315</span>
+                                        <span class="diameter-chip">400</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-callout mt-4 mb-0">
+                        <i class="bi bi-info-circle-fill me-1"></i>
+                        <strong>Catatan Penting:</strong> Nilai koefisien C (Hazen-Williams) di atas adalah nilai
+                        <em>baru/ideal</em>.
+                        Untuk pipa lama (>10 tahun), gunakan nilai lebih rendah: PVC/HDP ≈ 130–140, ACP ≈ 120–130.
+                        Nilai C yang lebih kecil = lebih banyak gesekan = headloss lebih besar.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: KALKULATOR HEADLOSS PIPA (HAZEN-WILLIAMS) -->
+        <section class="mb-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="bg-success bg-opacity-10 rounded-3 p-2">
+                    <i class="bi bi-graph-up-arrow text-success fs-4"></i>
+                </div>
+                <div>
+                    <h2 class="h5 fw-bold mb-0 section-title">Kalkulator Headloss Pipa (Hazen-Williams)</h2>
+                    <p class="text-muted small mb-0">Hitung kehilangan tekanan pada pipa berdasarkan jenis, diameter,
+                        panjang, dan debit</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Form Input Headloss -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-sliders me-2"></i>Parameter Pipa</h6>
+
+                            <div class="row g-3">
+                                <!-- Jenis Pipa -->
+                                <div class="col-12">
+                                    <label for="hl-pipeType" class="form-label small fw-semibold">Jenis Pipa</label>
+                                    <select class="form-select form-select-lg" id="hl-pipeType"
+                                        onchange="updateHlRoughness(); calculateHeadloss()">
+                                        <option value="PVC">PVC (C = 150)</option>
+                                        <option value="ACP">ACP (C = 140)</option>
+                                        <option value="HDP">HDP / HDPE (C = 150)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Roughness C -->
+                                <div class="col-sm-6">
+                                    <label for="hl-roughness" class="form-label small fw-semibold">
+                                        Koefisien Hazen-Williams (C)
+                                        <span class="text-muted fw-normal">— otomatis dari jenis pipa</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-lg fw-bold" id="hl-roughness"
+                                        value="150" min="50" max="200" step="1" oninput="calculateHeadloss()" />
+                                </div>
+
+                                <!-- Diameter -->
+                                <div class="col-sm-6">
+                                    <label for="hl-diameter" class="form-label small fw-semibold">Diameter Pipa
+                                        (mm)</label>
+                                    <select class="form-select form-select-lg fw-bold" id="hl-diameter"
+                                        onchange="calculateHeadloss()">
+                                        <!-- Diisi otomatis via JS -->
+                                    </select>
+                                </div>
+
+                                <!-- Panjang Pipa -->
+                                <div class="col-sm-6">
+                                    <label for="hl-length" class="form-label small fw-semibold">Panjang Pipa (m)</label>
+                                    <div class="input-group input-group-lg">
+                                        <input type="number" class="form-control fw-bold" id="hl-length" value="100"
+                                            min="0" step="1" oninput="calculateHeadloss()" />
+                                        <span class="input-group-text bg-light fw-semibold">m</span>
+                                    </div>
+                                </div>
+
+                                <!-- Debit -->
+                                <div class="col-sm-6">
+                                    <label for="hl-flow" class="form-label small fw-semibold">Debit Aliran</label>
+                                    <div class="input-group input-group-lg">
+                                        <input type="number" class="form-control fw-bold" id="hl-flow" value="1" min="0"
+                                            step="0.01" oninput="calculateHeadloss()" />
+                                        <span class="input-group-text bg-light fw-semibold">LPS</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formula -->
+                            <div class="formula-box mt-4 mb-0">
+                                <div class="small text-muted mb-1">Rumus Hazen-Williams (satuan SI):</div>
+                                h<sub>f</sub> = 10.67 × L × Q<sup>1.852</sup> / (C<sup>1.852</sup> × D<sup>4.87</sup>)
+                                <div class="small text-muted mt-1">
+                                    hf = headloss (m), L = panjang (m), Q = debit (m³/s), C = koefisien, D = diameter
+                                    (m)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hasil Headloss -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-speedometer2 me-2"></i>Hasil Perhitungan</h6>
+
+                            <!-- Headloss Utama -->
+                            <div class="hl-result-card p-4 mb-3 text-center">
+                                <div class="small text-muted fw-semibold text-uppercase">Kehilangan Tekanan (Headloss)
+                                </div>
+                                <div class="d-flex align-items-baseline justify-content-center gap-2 my-2">
+                                    <span id="hl-headloss" class="hl-value">0.000</span>
+                                    <span class="hl-unit">meter</span>
+                                </div>
+                                <div class="small text-muted">
+                                    Setara <strong id="hl-headloss-bar" class="text-primary">0.000</strong> bar
+                                    (1 bar = 10.197 mH₂O)
+                                </div>
+                            </div>
+
+                            <!-- Parameter Turunan -->
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 text-center">
+                                        <div class="small text-muted">Kecepatan Aliran</div>
+                                        <div id="hl-velocity" class="h5 fw-bold text-primary mb-0">0.00</div>
+                                        <div class="small text-muted">m/s</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 text-center">
+                                        <div class="small text-muted">Headloss per 100m</div>
+                                        <div id="hl-per100m" class="h5 fw-bold text-primary mb-0">0.000</div>
+                                        <div class="small text-muted">m / 100 m</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 text-center">
+                                        <div class="small text-muted">Debit</div>
+                                        <div id="hl-flow-m3h" class="h5 fw-bold text-primary mb-0">0.00</div>
+                                        <div class="small text-muted">m³/jam</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-light rounded-3 text-center">
+                                        <div class="small text-muted">Bilangan Reynolds (est.)</div>
+                                        <div id="hl-reynolds" class="h5 fw-bold text-primary mb-0">0</div>
+                                        <div class="small text-muted">—</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Evaluasi -->
+                            <div id="hl-evaluation" class="mt-3 p-3 rounded-3 bg-light border">
+                                <div class="small fw-semibold mb-1"><i class="bi bi-clipboard-data me-1"></i>Evaluasi
+                                    Teknis</div>
+                                <div id="hl-eval-text" class="small text-muted mb-0">Masukkan parameter untuk melihat
+                                    evaluasi.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="bg-white border-top py-4 mt-4">
@@ -307,10 +703,35 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // Mode input konsumsi pada kalkulator: 'total' atau 'avg'
+        // ============================================
+        // DATABASE SPESIFIKASI PIPA
+        // ============================================
+        const pipeSpecifications = {
+            PVC: {
+                name: 'PVC (Polyvinyl Chloride)',
+                roughness: 150,
+                color: '#3b82f6',
+                diameters: [20, 25, 32, 40, 50, 63, 75, 90, 110, 160, 200, 250, 315]
+            },
+            ACP: {
+                name: 'ACP (Asbestos Cement Pipe)',
+                roughness: 140,
+                color: '#6b7280',
+                diameters: [100, 150, 200, 250, 300, 400, 500, 600]
+            },
+            HDP: {
+                name: 'HDP / HDPE (High Density Polyethylene)',
+                roughness: 150,
+                color: '#10b981',
+                diameters: [20, 25, 32, 40, 50, 63, 75, 90, 110, 160, 200, 250, 315, 400]
+            }
+        };
+
+        // ============================================
+        // KALKULATOR BASE DEMAND (EXISTING)
+        // ============================================
         let konsumsiMode = 'total';
 
-        // Menampilkan Bootstrap Toast (pengganti alert)
         function showToast(message, isError = false) {
             const toastEl = document.getElementById('liveToast');
             const toastMsg = document.getElementById('toast-msg');
@@ -327,7 +748,6 @@
             toast.show();
         }
 
-        // Salin teks ke clipboard (kompatibel iFrame)
         function copyTextToClipboard(text, successMessage) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
@@ -344,11 +764,10 @@
             document.body.removeChild(textarea);
         }
 
-        // Rumus inti Base Demand (LPS) dan satuan konversinya
         function computeDemandMetrics(pelanggan, hari, kubikInput, mode = 'total', nrwPercent = 0) {
             const p = Math.max(0, Number(pelanggan) || 0);
             const h_input = Number(hari) || 0;
-            const h = h_input > 0 ? h_input : 1; // Gunakan 1 untuk menghindari pembagian dengan nol
+            const h = h_input > 0 ? h_input : 1;
             const k = Math.max(0, Number(kubikInput) || 0);
             const nrw = Math.min(90, Math.max(0, Number(nrwPercent) || 0));
 
@@ -361,7 +780,7 @@
             const debitLPM = baseDemandLPS * 60;
             const debitM3H = baseDemandLPS * 3.6;
             const debitM3D = h_input > 0 ? (totalKubik / h_input) : 0;
-            const debitM3Bulan = debitM3D * 30; // Estimasi proyeksi per bulan (30 hari)
+            const debitM3Bulan = debitM3D * 30;
 
             const avgKubikPerSR = p > 0 ? (baseKubik / p) : 0;
             const avgLiterPerSRDay = (p > 0 && h_input > 0) ? ((baseKubik * 1000) / (p * h_input)) : 0;
@@ -383,7 +802,6 @@
             };
         }
 
-        // Ganti mode input konsumsi (Total Blok vs Rata-rata per SR)
         function setKonsumsiMode(mode) {
             konsumsiMode = mode;
             const unitLabel = document.getElementById('q-kubik-unit');
@@ -407,7 +825,6 @@
             calculateQuick();
         }
 
-        // Update tampilan Kalkulator Cepat secara real-time
         function calculateQuick() {
             const pelanggan = document.getElementById('q-pelanggan').value;
             const hari = document.getElementById('q-hari').value;
@@ -423,15 +840,12 @@
             document.getElementById('res-lpm').textContent = res.debitLPM.toFixed(2);
             document.getElementById('res-m3h').textContent = res.debitM3H.toFixed(2);
             document.getElementById('res-m3d').textContent = res.debitM3D.toFixed(2);
-            document.getElementById('res-m3bulan').textContent = res.debitM3Bulan.toFixed(2); // Nilai Kubik/Bulan
+            document.getElementById('res-m3bulan').textContent = res.debitM3Bulan.toFixed(2);
 
-            document.getElementById('res-avg-m3').textContent =
-                `${res.avgKubikPerSR.toFixed(2)} m³/periode`;
-            document.getElementById('res-avg-lpd').textContent =
-                `${res.avgLiterPerSRDay.toFixed(1)} L/SR/hari`;
+            document.getElementById('res-avg-m3').textContent = `${res.avgKubikPerSR.toFixed(2)} m³/periode`;
+            document.getElementById('res-avg-lpd').textContent = `${res.avgLiterPerSRDay.toFixed(1)} L/SR/hari`;
 
-            document.getElementById('res-detik').textContent =
-                `${res.totalDetik.toLocaleString('id-ID')} detik`;
+            document.getElementById('res-detik').textContent = `${res.totalDetik.toLocaleString('id-ID')} detik`;
 
             const nrwBadge = document.getElementById('res-nrw-badge');
             if (res.nrw > 0) {
@@ -442,7 +856,6 @@
             }
         }
 
-        // Reset semua input ke 0
         function resetQuickCalc() {
             document.getElementById('q-pelanggan').value = 0;
             document.getElementById('q-hari').value = 0;
@@ -452,7 +865,6 @@
             showToast('Form berhasil direset ke 0.');
         }
 
-        // Salin nilai Base Demand dari kalkulator cepat
         function copySingleBaseDemand() {
             const val = document.getElementById('res-lps').textContent;
             if (val === "0.0000") {
@@ -462,10 +874,164 @@
             copyTextToClipboard(val, `Nilai Base Demand (${val} LPS) berhasil disalin!`);
         }
 
+        // ============================================
+        // KALKULATOR HEADLOSS PIPA (BARU)
+        // ============================================
+
+        // Inisialisasi dropdown diameter berdasarkan jenis pipa
+        function populateDiameterOptions(pipeType) {
+            const diameterSelect = document.getElementById('hl-diameter');
+            const spec = pipeSpecifications[pipeType];
+            if (!spec) return;
+
+            diameterSelect.innerHTML = '';
+            spec.diameters.forEach(d => {
+                const option = document.createElement('option');
+                option.value = d;
+                option.textContent = `${d} mm`;
+                diameterSelect.appendChild(option);
+            });
+
+            // Pilih diameter tengah sebagai default
+            const middleIdx = Math.floor(spec.diameters.length / 2);
+            diameterSelect.value = spec.diameters[middleIdx];
+        }
+
+        // Update roughness saat jenis pipa berubah
+        function updateHlRoughness() {
+            const pipeType = document.getElementById('hl-pipeType').value;
+            const spec = pipeSpecifications[pipeType];
+            if (spec) {
+                document.getElementById('hl-roughness').value = spec.roughness;
+                populateDiameterOptions(pipeType);
+            }
+        }
+
+        // Hitung headloss Hazen-Williams
+        function calculateHeadloss() {
+            const pipeType = document.getElementById('hl-pipeType').value;
+            const C = parseFloat(document.getElementById('hl-roughness').value) || 150;
+            const D_mm = parseFloat(document.getElementById('hl-diameter').value) || 100;
+            const L = parseFloat(document.getElementById('hl-length').value) || 0;
+            const Q_lps = parseFloat(document.getElementById('hl-flow').value) || 0;
+
+            // Konversi satuan ke SI
+            const D = D_mm / 1000; // mm → m
+            const Q = Q_lps / 1000; // L/s → m³/s
+
+            // Rumus Hazen-Williams: hf = 10.67 * L * Q^1.852 / (C^1.852 * D^4.87)
+            let headloss = 0;
+            let velocity = 0;
+            let reynolds = 0;
+
+            if (D > 0 && C > 0 && L > 0) {
+                const C_pow = Math.pow(C, 1.852);
+                const D_pow = Math.pow(D, 4.87);
+                const Q_pow = Math.pow(Q, 1.852);
+
+                headloss = (10.67 * L * Q_pow) / (C_pow * D_pow);
+
+                // Kecepatan: v = Q / A = Q / (π * D² / 4)
+                const area = (Math.PI * D * D) / 4;
+                velocity = Q / area;
+
+                // Bilangan Reynolds (est. dengan viskositas kinematik air 1.004e-6 m²/s @ 20°C)
+                const nu = 1.004e-6;
+                reynolds = (velocity * D) / nu;
+            }
+
+            // Headloss per 100m
+            const headlossPer100m = L > 0 ? (headloss / L) * 100 : 0;
+
+            // Konversi ke bar
+            const headlossBar = headloss / 10.197;
+
+            // Debit dalam m³/jam
+            const flowM3H = Q_lps * 3.6;
+
+            // Update UI
+            document.getElementById('hl-headloss').textContent = headloss.toFixed(3);
+            document.getElementById('hl-headloss-bar').textContent = headlossBar.toFixed(3);
+            document.getElementById('hl-velocity').textContent = velocity.toFixed(2);
+            document.getElementById('hl-per100m').textContent = headlossPer100m.toFixed(3);
+            document.getElementById('hl-flow-m3h').textContent = flowM3H.toFixed(2);
+            document.getElementById('hl-reynolds').textContent = Math.round(reynolds).toLocaleString('id-ID');
+
+            // Evaluasi teknis
+            updateEvaluation(velocity, headlossPer100m, headloss, pipeType);
+        }
+
+        function updateEvaluation(velocity, headlossPer100m, headloss, pipeType) {
+            const evalText = document.getElementById('hl-eval-text');
+            const evalBox = document.getElementById('hl-evaluation');
+            const issues = [];
+            const recommendations = [];
+
+            // Evaluasi kecepatan
+            if (velocity === 0) {
+                evalText.innerHTML = '<span class="text-muted">Masukkan parameter untuk melihat evaluasi.</span>';
+                evalBox.className = 'mt-3 p-3 rounded-3 bg-light border';
+                return;
+            }
+
+            if (velocity < 0.3) {
+                issues.push('⚠️ Kecepatan terlalu rendah (< 0.3 m/s) — risiko endapan & kualitas air menurun.');
+            } else if (velocity >= 0.3 && velocity <= 2.5) {
+                recommendations.push('✅ Kecepatan aliran dalam batas ideal (0.3 – 2.5 m/s).');
+            } else if (velocity > 2.5 && velocity <= 3.0) {
+                issues.push('⚡ Kecepatan tinggi (> 2.5 m/s) — mulai terjadi erosi & water hammer.');
+            } else if (velocity > 3.0) {
+                issues.push('🚨 Kecepatan sangat tinggi (> 3.0 m/s) — BERBAHAYA, risiko kerusakan pipa.');
+            }
+
+            // Evaluasi headloss per 100m
+            if (headlossPer100m > 10) {
+                issues.push(
+                    `🔴 Headloss sangat tinggi (${headlossPer100m.toFixed(2)} m/100m) — pertimbangkan diameter lebih besar.`
+                    );
+            } else if (headlossPer100m > 5) {
+                issues.push(`🟡 Headloss cukup tinggi (${headlossPer100m.toFixed(2)} m/100m).`);
+            } else {
+                recommendations.push(`✅ Headloss normal (${headlossPer100m.toFixed(2)} m/100m).`);
+            }
+
+            // Rekomendasi diameter
+            const spec = pipeSpecifications[pipeType];
+            if (velocity > 2.5 && spec) {
+                const largerDiameters = spec.diameters.filter(d => d > parseFloat(document.getElementById('hl-diameter')
+                    .value));
+                if (largerDiameters.length > 0) {
+                    recommendations.push(
+                        `💡 Pertimbangkan upgrade ke diameter ${largerDiameters[0]} mm untuk mengurangi kecepatan.`);
+                }
+            }
+
+            // Render hasil evaluasi
+            let html = '';
+            if (issues.length > 0) {
+                html += '<div class="mb-2"><strong class="text-danger">Perhatian:</strong><ul class="mb-0 ps-3 small">';
+                issues.forEach(i => html += `<li>${i}</li>`);
+                html += '</ul></div>';
+            }
+            if (recommendations.length > 0) {
+                html += '<div><strong class="text-success">Rekomendasi:</strong><ul class="mb-0 ps-3 small">';
+                recommendations.forEach(r => html += `<li>${r}</li>`);
+                html += '</ul></div>';
+            }
+
+            evalText.innerHTML = html || '<span class="text-muted">Tidak ada masalah terdeteksi.</span>';
+            evalBox.className =
+                `mt-3 p-3 rounded-3 border ${issues.length > 0 ? 'bg-warning bg-opacity-10 border-warning' : 'bg-success bg-opacity-10 border-success'}`;
+        }
+
+        // ============================================
+        // INISIALISASI
+        // ============================================
         window.addEventListener('DOMContentLoaded', () => {
             calculateQuick();
+            updateHlRoughness(); // Inisialisasi dropdown diameter
+            calculateHeadloss(); // Hitung headloss awal
         });
-
     </script>
 </body>
 
